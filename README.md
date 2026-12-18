@@ -19,7 +19,7 @@ apprises vidéo après vidéo, et un projet de départ avec le moteur et une vid
 ## Installation
 1. Installe le skill :
    ```bash
-   git clone <URL de ce dépôt> ~/.claude/skills/cartoon-3d-short
+   git clone https://github.com/jetexpliquecontact-jpg/cartoon-3d-short.git ~/.claude/skills/cartoon-3d-short
    ```
 2. Il te faut aussi : Node 20+, Python 3 avec `numpy` et `scipy`, `ffmpeg`, et pour le minutage des mots `whisper-cpp`.
 3. Dans Claude Code, ouvre un dossier vide pour ta chaîne et dis : *« Utilise le skill cartoon-3d-short : installe le projet
