@@ -1,0 +1,8 @@
+node_modules
+out
+remotion-tmp
+.DS_Store
+shorts/*/export
+shorts/*/audio
+shorts/*/voice/*.wav
+shorts/*/voice/*.mp3
