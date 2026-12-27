@@ -60,6 +60,8 @@ export type C4 = {
   hatKind?: "cap" | "flatcap" | "tophat" | "officer"; hatBand?: string; walrus?: boolean;
   /** chess short: bare legs under short trousers */
   shorts?: boolean;
+  /** wider straight legs falling on the shoe; washed-out denim; matte cotton top (3D only) */
+  loose?: boolean; washed?: boolean; /** matte cotton top */ matte?: boolean;
   /** North Korea short: a leather belt, a red armband (left arm), the height of the long socks (shoeKind "sock") */
   belt?: string; armband?: string;
   /** EuroMillions short: a knitted balaclava (its colour) over the whole head, one slit for the eyes; use with hair "bald" */

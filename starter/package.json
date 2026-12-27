@@ -1,7 +1,7 @@
 {
   "name": "cartoon-3d-short-starter",
-  "version": "1.0.0",
-  "description": "Shorts verticaux en 3D crayonnée (three.js dans Remotion) : moteur + exemple EuroMillions",
+  "version": "2.0.0",
+  "description": "Shorts verticaux en 3D crayonnée (three.js dans Remotion) : moteur + deux exemples complets",
   "license": "MIT",
   "private": true,
   "engines": { "node": "^20.19.0 || ^22.13.0 || >=24" },

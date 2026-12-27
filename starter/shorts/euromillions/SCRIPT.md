@@ -1,24 +1,6 @@
 # Pourquoi gagner à l'EuroMillions serait la pire chose qui puisse t'arriver — SCRIPT
 
-Idée de l'auteur (2026-12-17) : son perso sort de la FDJ avec son chèque géant, tout content. Sur « la pire chose », une
-camionnette arrive derrière lui, des hommes cagoulés l'embarquent. Pause façon vieille télé (l'image ondule vers le haut,
-grain, logo pause), il arrive au premier plan : « Je sais, tu te dis… ». Dézoom : c'est un téléphone ; la caméra tourne et
-on voit un mec allongé sur son lit qui regarde la vidéo : « Mais qu'est-ce qu'il me raconte, ce fils de [bip] ? ». Gros cut,
-le perso reprend : les 4 étapes pour être un bon gagnant (venir anonymement chercher son chèque, réfléchir à comment
-dépenser, etc.).
-
-Retours de l'auteur sur le texte v1 (2026-12-17) :
-- **Pas de « étape 1, étape 2 »** : ça doit couler (« déjà… ensuite… après… et la dernière étape, la plus importante… »).
-- Étape anonymat : ses mots (« pas de chèque géant, pas de photo, pas de story, rien de tout ça »). À l'image : **un couple en
-  silhouettes noires, un point d'interrogation au-dessus de la tête, avec un gros chèque**.
-- Étape « n'en parle à personne » : « on connaît tous quelqu'un qui deviendrait soudainement ton meilleur ami », puis le
-  gagnant des 30 millions **sans la fin avec la femme** (le reste, je le rédige).
-- Avant la suite : **« enregistre cette vidéo pour le jour où tu deviendras millionnaire »**.
-- Dernière étape, « la plus importante » : dépenser intelligemment, avec l'histoire du jeune qui a tout claqué et a dû
-  recommencer comme éboueur.
-- **Fin en boucle** : « Et maintenant, tu sauras exactement quoi répondre quand quelqu'un te demandera pourquoi gagner à
-  l'EuroMillions serait la pire chose qui puisse t'arriver », sur un plan où il récupère son chèque et ressort de la FDJ…
-  et la camionnette repart avec lui = on retombe sur le début.
+Exemple de script complet : faits, texte, découpage plan par plan.
 
 ## 1. Faits vérifiés et sources
 
@@ -38,7 +20,7 @@ Gardés en réserve (plus dans le texte) : dès 1 million, la FDJ suit ses gagna
 À ne pas dire : « 70 % des gagnants sont ruinés » (chiffre souvent cité mais jamais prouvé).
 L'enlèvement de l'intro est un gag (aucun gagnant du loto enlevé en France trouvé) ; il illustre le danger de se montrer.
 
-## 2. Texte validé (v2, OK de l'auteur le 2026-12-17)
+## 2. Texte validé 
 
 231 mots, environ 64 s de voix + ~3 s sans voix (enlèvement, pause) ≈ **67 s**.
 
@@ -58,12 +40,12 @@ L'enlèvement de l'intro est un gag (aucun gagnant du loto enlevé en France tro
 | — | *(boucle)* | *La camionnette arrive et repart avec lui : on retombe sur la première image.* |
 
 
-## 3. Découpage plan par plan (v1, validé par l'auteur le 2026-12-18)
-**Style** : 3D crayonnée (comme les échecs et la Corée du Nord), sous-titres style TikTok, pas de texte d'accentuation.
+## 3. Découpage plan par plan 
+**Style** : 3D crayonnée, sous-titres style TikTok, pas de texte d'accentuation.
 Les seuls textes à l'écran sont dans le décor ou expliquent (montant sur un chèque, « Floride, États-Unis »…).
 
-**Boucle (idée de l'auteur)** : la vidéo finit sur toi qui ressors de la FDJ avec le chèque géant = l'image 0.
-**Choix de l'auteur (2026-12-18) : la boucle coupée.** Comme pour les échecs, la dernière phrase s'arrête sur « …quand
+**Boucle** : la vidéo finit sur toi qui ressors de la FDJ avec le chèque géant = l'image 0.
+**La boucle coupée.** La dernière phrase s'arrête sur « …quand
 quelqu'un te demandera… » et c'est le début de la vidéo qui la termine (« Pourquoi gagner à l'EuroMillions serait la pire
 chose qui puisse t'arriver ? ») → boucle parfaite, ≈ 66,5 s. La phrase est enregistrée en entière (intonation naturelle) et
 coupée au montage.
@@ -110,7 +92,7 @@ coupée au montage.
 | 24 | 47,2-48,0 | « pas de Lamborghini. » | idem | Une **petite voiture de sport jaune** (maquette, sans logo) sur ton bureau : tu la rapproches de ton visage… et **tu la ranges dans le tiroir**. | Petit zoom. |
 | 25 | 48,0-50,3 | « Une gagnante de trente-six millions n'a rien quitté : » | **son poste de travail**, néons | La gagnante travaille normalement, comme tous les jours. | Glisse vers elle. Étiquette : « gagnante de 36 millions € ». |
 | 26 | 50,3-52,2 | « elle s'est laissé des années pour réfléchir. » | idem | **Accéléré voulu** : les pages du calendrier mural s'envolent, son gilet change de couleur, elle change de position, toujours à son poste, le menton dans la main. | Plan fixe qui avance doucement. |
-| 27 | 52,4-54,3 | « Et la dernière étape, la plus importante : » | **chez toi**, la table de la cuisine, lampe | Toi, **un doigt levé**. | Poussée sur toi. **v3 (retour de l'auteur) : pas de bouche qui bouge ; tu sors les trois bocaux un par un et tu les poses devant toi (cadrés au-dessus des sous-titres).** |
+| 27 | 52,4-54,3 | « Et la dernière étape, la plus importante : » | **chez toi**, la table de la cuisine, lampe | Toi, **un doigt levé**. | Poussée sur toi. **Pas de bouche qui bouge ; tu sors les trois bocaux un par un et tu les poses devant toi (cadrés au-dessus des sous-titres).** |
 | 28 | 54,3-55,5 | « tu dois dépenser intelligemment. » | idem | Tu ranges des billets dans **trois bocaux** étiquetés « maison », « épargne », « plaisir ». | Gros plan sur tes mains et les bocaux. **v3 : les billets tombent dans les bocaux au rythme de la voix, bouche fermée.** |
 | 29 | 55,5-58,0 | « Un jeune Anglais a gagné plus de neuf millions, » | **une rue anglaise** : maisons en brique, ciel gris | Le jeune en gilet d'éboueur lève **un chèque « 9 700 000 £ »**. | Fondu (changement de lieu). Étiquette : « Royaume-Uni, 19 ans ». |
 | 30 | 58,0-60,2 | « et a tout claqué en villas, voitures, fêtes… » | trois mini-décors | Trois plans rapides : devant **une villa avec piscine**, au milieu de **trois voitures brillantes**, dans **une fête sous une boule à facettes**, les billets qui volent. | Coupes rapides (~0,7 s chacune). **v5 : les voitures sont trois McLaren 720S (rouge, jaune, noire), vues d'en haut.** |
@@ -136,7 +118,7 @@ Après, tu ne changes rien tout de suite. Pas de démission, pas de Lamborghini.
 [serious] Et la dernière étape, la plus importante : tu dois dépenser intelligemment. Un jeune Anglais a gagné plus de neuf millions, et a tout claqué en villas, voitures, fêtes… [deadpan] Huit ans plus tard, il a dû tout recommencer… comme éboueur.
 [mischievous] Et maintenant, tu sauras exactement quoi répondre quand quelqu'un te demandera pourquoi gagner à l'EuroMillions serait la pire chose qui puisse t'arriver.
 ```
-Le mec sur son lit : **une autre voix** (un jeune homme, choisie par l'auteur dans ElevenLabs), fichier à part ; le BIP est
+Le mec sur son lit : **une autre voix** (un jeune homme), fichier à part ; le BIP est
 posé au montage.
 ```
 [annoyed] Mais qu'est-ce qu'il me raconte, ce fils de pute ?

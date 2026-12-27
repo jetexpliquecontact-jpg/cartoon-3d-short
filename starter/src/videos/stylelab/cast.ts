@@ -1,4 +1,4 @@
-// Style lab (2026-12-10): the same 4 characters drawn in 4 candidate art directions, to pick the channel's new look.
+// Style lab: the same 4 characters drawn in 4 candidate art directions, to pick the channel's new look.
 // One spec per character; each style (svgchar.tsx for the 2D ones, Vinyl3D.tsx for the 3D one) reads it.
 
 export type Expr = "grin" | "smile" | "laugh" | "smirk" | "shock";

@@ -1,4 +1,4 @@
-// « Pourquoi gagner à l'EuroMillions serait la pire chose qui puisse t'arriver » (2026-12-18), in the 3D crayon direction of the
+// « Pourquoi gagner à l'EuroMillions serait la pire chose qui puisse t'arriver », in the 3D crayon direction of the
 // North Korea short. A loop: the last shot walks you back to the doors of the FDJ, the picture of frame 0.
 // Same post chain: ambient occlusion -> world ink -> lens blur -> bloom -> neutral tone map -> grade.
 import React, { useEffect, useMemo, useState } from "react";
@@ -60,7 +60,7 @@ const Inner: React.FC<{ id: number }> = ({ id }) => {
     };
   }, [advance, composerHandle]);
   const world = useMemo(() => new World(), []);
-  useEffect(() => { // the McLaren 720S for shot 302 (author v2), only when its file is in public/
+  useEffect(() => { // the McLaren 720S for shot 302, only when its file is in public/
     if (!getStaticFiles().some((s) => s.name === MCLAREN_FILE)) return;
     const h = delayRender("mclaren"); let alive = true;
     fetch(staticFile(MCLAREN_FILE)).then((r) => r.arrayBuffer()).then((buf) => { if (!alive) return continueRender(h); world.setCarModel(new STLLoader().parse(buf));
@@ -98,7 +98,7 @@ const Inner: React.FC<{ id: number }> = ({ id }) => {
   // the films (the paused street of shot 4, the studio seen in the phone) are drawn before the frame, with their own ink
   useFrame((st) => world.renderFilms(st.gl, scene));
   UF.value = 960 / Math.tan((cam.fov * Math.PI) / 360);
-  UFLOOR.value = 2.6; // characters keep their outline from afar (author, 2026-12-18)
+  UFLOOR.value = 2.6; // characters keep their outline from afar
   noInkFallback(world.root);
   const d = dofAt(f);
   cam.getWorldDirection(fwd);

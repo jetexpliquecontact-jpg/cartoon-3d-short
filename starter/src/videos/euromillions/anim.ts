@@ -28,7 +28,7 @@ export const lidAt = (t: number, i: number) => {
   return 0;
 };
 type Wd = { w: string; s: number; e: number };
-// ---------------- lip sync (author, 2026-12-13: « plus de mouvement de lèvres plutôt que juste ouvert et fermé »): each word is
+// ---------------- lip sync: each word is
 // spelled into French mouth shapes (A a, E é/i and most consonants, O o/on/au, U ou/u/eu/ch, M m/b/p, F f/v), played across the
 // word's time; lips pressed between two close words.
 const DIG: Record<string, string> = { "0": "zero", "1": "un", "2": "deux", "3": "trois", "4": "quatre", "5": "cinq", "6": "six", "7": "sept", "8": "huit", "9": "neuf" };

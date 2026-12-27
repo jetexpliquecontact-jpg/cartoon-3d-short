@@ -204,7 +204,7 @@ const breathe = (t: number, k: number, a = 1.2) => a * Math.sin(t * 2.1 + k);
 // ---- you coming out of the FDJ with the cheque (shots 1 and 33, the loop)
 const youOut = (S: Scene, id: number, t: number): Rig => {
   const u = loopU(id, t), w = exitPath(u), w0 = exitPath(u - 0.05), w1 = exitPath(u + 0.05), sp = Math.hypot(w1.x - w0.x, w1.z - w0.z) / 0.1, st = stride(w.d, clamp01(sp / 0.6));
-  // voice-over here (he does not talk to us): the mouth stays still (author's rule, 2026-12-18)
+  // voice-over here (he does not talk to us): the mouth stays still
   const glance = id === 1 ? 18 * smooth((t - T.slide - 0.1) / 0.25) : 0; // toward the door that slides open
   if (id === 1) w.yaw -= 0.75 * smooth((t - T.vanStop + 0.35) / 0.45); // you follow the van with your eyes as it brakes
   const r = mk(TOI, [FDJ[0] + w.x, st.bob * SC.toi, FDJ[2] + w.z], w.yaw, { legs: [st.sw, -st.sw], head: [-2, glance + 3 * Math.sin(t * 2.2), 2 * Math.sin(t * 1.7)], face: fk(t, id === 1 && t > T.slide + 0.15 ? "shock" : id === 1 && u > RAISE.a ? "laugh" : "grin", 1) });
@@ -429,7 +429,7 @@ export const sceneAt = (id: number, f: number): Scene => {
       R.push(r); break;
     }
     case 19: {
-      // the queue in front of the porch (author v3: « améliore l'animation quand il donne des billets »): every PER s he peels a
+      // the queue in front of the porch: every PER s he peels a
       // note off his wad, holds it out, the one in front takes it, turns away waving it and walks off across the lawn; the queue
       // shuffles up one place
       const PER = 0.5, c = Math.max(0, (t - a + 0.12) / PER), n = Math.floor(c), k = c - n, served = n + smooth((k - 0.5) / 0.4);
@@ -522,7 +522,7 @@ export const sceneAt = (id: number, f: number): Scene => {
       R.push(r); break;
     }
     case 27: case 28: {
-      // voice-over here: the mouth stays closed (author, v2 feedback)
+      // voice-over here: the mouth stays closed
       const you = mk(TOI, seatRoot(HOME[0], HOME[2] - 0.78, 0.53, TOI), 0, { arms: [{ ...LAP }, { ...LAP }], lean: [8, 0, 0], head: [2, 0, 0], face: fk(t, "smile", 1) }, true);
       if (id === 27) {
         // the three jars out from under the table, one by one (left hand for the left jar, right hand for the others)
@@ -567,7 +567,7 @@ export const sceneAt = (id: number, f: number): Scene => {
       break;
     }
     case 31: {
-      // eight years later (author v3: « améliore-la, 10 fois mieux »): on the back step of the refuse lorry as it comes in, he jumps
+      // eight years later: on the back step of the refuse lorry as it comes in, he jumps
       // off, takes the bin at the kerb, tips it back and wheels it to the lift; the lift raises it and tips it into the hopper (some
       // rubbish falls in) while he turns to us, fed up
       const j = T.jumpL, lx = UK[0] + lorryX(t), Lz = UK[2] + LORRY_Z, L = binLift(t);
@@ -598,7 +598,7 @@ export const sceneAt = (id: number, f: number): Scene => {
         const back = 0.4 - 0.12 * k, side = PULL_SIDE * k, foot = add3(add3([handle[0], 0, handle[2]], hd, back), pp, side);
         const a0 = smooth((t - j - BIN.land) / (BIN.grab - BIN.land)), x = t < j + BIN.grab ? lerp(land[0], foot[0], a0) : foot[0], z = t < j + BIN.grab ? lerp(land[2], foot[2], a0) : foot[2];
         const p: V3 = [x, ground(z), z], st = stride(Math.hypot(p[0] - land[0], p[2] - land[2]) * 1.6, 1);
-        r = mk(UKBOY, p, bpsi + Math.atan2(-side, back), { legs: [st.sw, -st.sw], bob: st.bob, lean: [8, 0, 0], head: [6, 0, 0], face: fk(t, "neutral", 80) }); // facing the bin (author v5: he had his back to it)
+        r = mk(UKBOY, p, bpsi + Math.atan2(-side, back), { legs: [st.sw, -st.sw], bob: st.bob, lean: [8, 0, 0], head: [6, 0, 0], face: fk(t, "neutral", 80) }); // facing the bin
         if (t > j + BIN.grab - 0.05) { clutch(body(r), 0, "rod", add3(handle, pp, -0.12), pp); clutch(body(r), 1, "rod", add3(handle, pp, 0.12), pp); }
       } else { // lets go, steps back to the kerb and turns to us: eight years later, fed up
         const u = smooth((t - j - BIN.on - 0.05) / 0.35), P0: V3 = [B1[0] + 0.3, -0.12, B1[2] + PULL_SIDE], P1: V3 = [B1[0] + 0.75, -0.12, B1[2] - 0.45], p = lerpV(P0, P1, u), st = stride(Math.hypot(p[0] - P0[0], p[2] - P0[2]) * 1.8, 1 - u * 0.6);
@@ -636,7 +636,7 @@ export const sceneAt = (id: number, f: number): Scene => {
       R.push(ag, you); break;
     }
   }
-  // the paused street on the studio backdrop (shots 4, 6) shows you being carried off (author v3): the cast of shot 1 at the pause
+  // the paused street on the studio backdrop (shots 4, 6) shows you being carried off: the cast of shot 1 at the pause
   // is added at the FDJ, far from the studio, where only the film camera sees it
   if (id === 4 || id === 6) { const P = sceneAt(1, PAUSE_F - 1); P.rigs.forEach((r) => R.push({ ...r, key: "pz" + r.key })); P.props.forEach((q) => S.props.push({ ...q, key: "pz" + q.key })); }
   return S;

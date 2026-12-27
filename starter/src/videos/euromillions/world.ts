@@ -199,7 +199,7 @@ export class World {
         q.setFromUnitVectors(Z, v.clone().normalize()); M.compose(p, q, sc.set(w, w, 0.03 + 0.09 * Math.min(1, n / 2.5))); P.setMatrixAt(i0 + i, M);
       }
     });
-    const per = NCONF / FW.length, CG = 3.6; // confetti gravity: they land in about 2.5 s, before the kidnap (author v2)
+    const per = NCONF / FW.length, CG = 3.6; // confetti gravity: they land in about 2.5 s, before the kidnap
     for (let i = 0; i < NCONF; i++) {
       const b = FW[Math.floor(i / per)], a = t - b.t;
       if (a <= 0) { hide(C, i); continue; }

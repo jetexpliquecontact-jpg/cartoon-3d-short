@@ -1,4 +1,4 @@
-// Word-synced captions so the short reads with the sound off (user rule, 2026-11-11). Built from the voice's
+// Word-synced captions so the short reads with the sound off (user rule. Built from the voice's
 // words.json ([{w, s, e, p?}], p = punctuation after the word): 1-3 words at a time, cut at punctuation, pauses and
 // ~18 characters; the word being spoken turns yellow and swells; each new group springs in.
 // Placed in the band no platform UI covers on a 1080x1920 frame: above the title / buttons (bottom ~22 %), left of

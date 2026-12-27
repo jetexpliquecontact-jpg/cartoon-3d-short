@@ -1,4 +1,4 @@
-// Style lab round 5 (2026-12-12): the chosen « 4B crayonné » model in REAL 3D (three.js). Same 5 characters and the same
+// Style lab round 5: the chosen « 4B crayonné » model in REAL 3D (three.js). Same 5 characters and the same
 // detailed outfits as paint2d.tsx, built from lathes, tubes and spheres; the outfit details (seams, stitching, quilting,
 // stripes, zips, pockets, knit, reflective bands) and the faces are painted into canvas textures mapped on the volumes.
 // Look: one warm key light with real cast shadows (head on chest, hair on forehead, arms, the ground), a soft violet
@@ -43,7 +43,7 @@ const torsoR = (u: number) => (1 - u) * (1 - u) * B.rB + 2 * u * (1 - u) * B.rM 
 
 // ------------------------------------------------------------------ materials
 const VIOLET = new THREE.Color("#4a3aa8");
-/** scene light on the characters (chess short v3, 2026-12-13: « améliore les jeux de lumière, comme si tu mettais des shaders »).
+/** scene light on the characters (shader-like).
  *  Shared by every crayon material; the defaults leave the original look untouched (golf test, model sheets).
  *  uKeyTint / uShadeTint: colour of the lit / shaded side; uPtK: how much the practical lights (lamp, screen, spots: every
  *  light but the sun) add; uRim: a coloured back light (contre-jour) on the silhouette, from uRimDir (view space). */
@@ -435,7 +435,15 @@ function paintLeg(s: C4, T: TMap, outer: number) {
   L(qb(p(0.86, -0.7), sag(0.88, 6), p(0.86, 0.1)), mul(pc, 0.68), 2.4);
   if (s.pantsKind === "jeans") {
     L(qb(p(0.06, 0.55), p(0.5, 0.62), p(0.95, 0.55)), "#e8a13a", 2.2, [6, 5]);
-    g.filter = `blur(${6 * k}px)`; fillP(g, M, ellP(-0.05 * sg, 0.5, 0.3, 38 / lenU, 24), "#ffffff", 0.2); g.filter = "none";
+    g.filter = `blur(${(s.washed ? 11 : 6) * k}px)`;
+    if (s.washed) { // faded down the front of the thigh and on the knee, darker along the seams
+      fillP(g, M, ellP(0, 0.32, 0.5, Math.min(78 / lenU, 0.2), 28), "#ffffff", 0.42); fillP(g, M, ellP(0, 0.58, 0.45, Math.min(40 / lenU, 0.14), 24), "#ffffff", 0.4);
+      fillP(g, M, ellP(Math.PI, 0.3, 0.45, 70 / lenU, 24), "#ffffff", 0.25); fillP(g, M, ellP(-Math.PI, 0.3, 0.45, 70 / lenU, 24), "#ffffff", 0.25);
+    } else fillP(g, M, ellP(-0.05 * sg, 0.5, 0.3, 38 / lenU, 24), "#ffffff", 0.2);
+    g.filter = "none";
+  }
+  if (s.loose) { // the extra cloth piles up in soft folds above the shoe
+    L(qb(p(0.74, -0.75), sag(0.78, 8), p(0.75, 0.35)), mul(pc, 0.7), 2.4); L(qb(p(0.8, -0.3), sag(0.83, 8), p(0.79, 0.8)), mul(pc, 0.7), 2.2);
   }
   if (s.pantsKind === "track") { L(ln(p(0.02, 0.62), p(0.98, 0.62)), s.acc ?? "#fff", 6); L(ln(p(0.02, 0.38), p(0.98, 0.38)), s.acc ?? "#fff", 4); }
   if (s.pantsKind === "cargo") {
@@ -483,7 +491,7 @@ function headProfile(): V2[] {
 export type FaceExpr = "neutral" | "smile" | "grin" | "laugh" | "shock" | "smirk" | "sly" | "nervous" | "smile_closed" | "stern";
 /** a face: expression, eyelid (0 open .. 1 shut, for blinks) and gaze (-1 .. 1, toward the character's right .. left) */
 export type FaceKey = { e: FaceExpr; lid?: number; look?: number; m?: Viseme };
-/** a mouth shape while talking (chess short, 2026-12-13: « plus de formes de lèvres, pas juste ouvert / fermé »):
+/** a mouth shape while talking (several shapes, not just open / shut):
  *  A wide open (a), E stretched with the teeth (é, i and most consonants), O round (o, on, au), U small pucker (ou, u, eu),
  *  M lips pressed (m, b, p), F lower lip under the teeth (f, v). It replaces the expression's mouth; the eyes stay. */
 export type Viseme = "A" | "E" | "O" | "U" | "M" | "F";
@@ -591,16 +599,16 @@ function warpGeo(geo: THREE.BufferGeometry, warp: (v: THREE.Vector3) => THREE.Ve
   return geo;
 }
 
-// ------------------------------------------------------------------ smooth hair with a middle part (author, 2026-12-17)
+// ------------------------------------------------------------------ smooth hair with a middle part
 /** three proposals for the presenter's new cut, all smooth with a middle part: A curtain fringe framing the forehead,
  *  B mid-length falling straight to the jaw, C short faded sides under a longer top */
 export type HairCut = "curtain" | "flow" | "twoblock" | "surf" | "surf2" | "surf3" | "surf4" | "fluffy" | "fluffy2";
 export const HAIRCUTS: HairCut[] = ["curtain", "flow", "twoblock"];
-/** the author liked B and asked for it a little wavy, « surfer curtain » (2026-12-17): two doses of waves on the mid-length cut */
+/** « surfer curtain »: two doses of waves on the mid-length cut */
 export const SURF_CUTS: HairCut[] = ["flow", "surf", "surf2"];
 /** long cuts hide the ears */
 export const LONG_CUTS: string[] = ["flow", "surf", "surf2", "surf3", "surf4", "fluffy", "fluffy2"];
-/** the author picked the wavier one and asked for a little quiff at the part: two rounded arches, then the hair goes back (2026-12-17) */
+/** a little quiff at the part: two rounded arches, then the hair goes back */
 export const QUIFF_CUTS: HairCut[] = ["surf2", "surf3", "surf4"];
 type Keys = [number, number][];
 /** a smooth curve through (x, y) keys, read at |x| (cosine ease between keys) */
@@ -650,12 +658,12 @@ const CUTS: Record<HairCut, Cut> = {
   surf4: { edge: [[0, 0.134], [0.16, 0.127], [0.34, 0.107], [0.52, 0.077], [0.7, 0.04], [0.86, 0.0], [1.0, -0.038], [1.2, -0.066], [1.6, -0.074], [2.4, -0.09], [Math.PI, -0.1]],
     tips: [0.3, Math.PI, 11, 0.016], top: 0.044, side: 0.032, fringe: 0.017, rim: 0.0055, part: 0.014, bend: 0.24, lock: 0.23, hang: 0.0, flick: 0.021,
     wave: { amp: 0.68, len: 0.095, relief: 0.0072, ph: 0.75 }, ragged: true, quiff: 0.03 },
-  // after the author's reference photo (2026-12-17): no part, big airy volume, loose waves along each lock, a messy wavy
+  // no part, big airy volume, loose waves along each lock, a messy wavy
   // fringe down to just above the brows, sides over the ears whose ends turn out, darker roots and lighter tops
   fluffy2: { edge: [[0, 0.104], [0.3, 0.104], [0.6, 0.098], [0.85, 0.08], [1.05, 0.04], [1.25, -0.01], [1.45, -0.04], [1.75, -0.05], [2.2, -0.06], [2.7, -0.074], [Math.PI, -0.082]],
     top: 0.068, side: 0.03, fringe: 0.03, rim: 0.005, part: 0, bend: 0, lock: 0.3, fluff: 0.6, whorl: 20, tipsAll: [0, 0.02], gloss: 0.32,
     wave: { amp: 0.6, len: 0.2, relief: 0.005, ph: 0 }, flare: 0.022 },
-  // « fluffy hair » (author, 2026-12-17, corrected: no part): short smooth airy volume brushed forward from the crown, a soft
+  // « fluffy hair »: short smooth airy volume brushed forward from the crown, a soft
   // fringe of pointed pieces just above the brows, sides down to the ears, a short nape
   fluffy: { edge: [[0, 0.112], [0.3, 0.111], [0.6, 0.105], [0.85, 0.088], [1.05, 0.045], [1.25, -0.015], [1.45, -0.048], [1.75, -0.054], [2.2, -0.064], [2.7, -0.078], [Math.PI, -0.086]],
     top: 0.056, side: 0.017, fringe: 0.026, rim: 0.005, part: 0, bend: 0, lock: 0.3, fluff: 0.42, whorl: 30, tipsAll: [0, 0.023], gloss: 0.3 },
@@ -901,6 +909,7 @@ function hairCut(HM: LMap, cut: HairCut, col: string, skin: string) {
 }
 
 // ------------------------------------------------------------------ one character, rigged (feet at the origin, facing +z)
+const MATTE = { gloss: 0.004, shin: 14, hi: 0.3 }; // plain cotton jersey
 const TOPGLOSS: Record<C4["top"], MO> = {
   tee: { gloss: 0.035, shin: 22, hi: 0.45 }, puffer: { gloss: 0.8, shin: 28, hi: 0.4 }, track: { gloss: 0.5, shin: 36, hi: 0.4 },
   cardigan: { gloss: 0.06, shin: 20, hi: 0.3, hatch: 0.36 }, hivis: { gloss: 0.15, shin: 40, hi: 0.35 },
@@ -957,7 +966,7 @@ export function buildChar(s: C4, potato = false, sit: boolean | "kneel" = false)
 
   // torso + its outfit
   const TM = latheMap(torsoProfile(s), 90, 72), tt = paintTorso(s, TM, u2y, tH);
-  upper.push(part(TM.geo, mat(s.topC, { map: tt.map, spec: tt.spec, ...TOPGLOSS[s.top] }), { s: [SX, 1, TZ * SX], lw: 1.6 }));
+  upper.push(part(TM.geo, mat(s.topC, { map: tt.map, spec: tt.spec, ...(s.matte ? MATTE : TOPGLOSS[s.top]) }), { s: [SX, 1, TZ * SX], lw: 1.6 }));
   const onT = (x2: number, y2: number, lift = 0) => { const x = x2 / 1000, y = -y2 / 1000, r = TM.r(y) * SX; return V(x, y, TZ * Math.sqrt(Math.max(0, r * r - x * x)) + lift); };
   const topW = -(B.yShoulder - B.capT) / 1000;
 
@@ -968,6 +977,8 @@ export function buildChar(s: C4, potato = false, sit: boolean | "kneel" = false)
   const kn = s.pantsKind === "knickers";
   // knickerbockers: bloused down to just under the knee, then the long socks
   const KN = (t: number) => (t < 0.58 ? 1 + 0.2 * Math.sin(Math.PI * (t / 0.58) * 0.85 + 0.15) : 0.84);
+  // loose jeans: a wide straight leg; the tube stops above the shoe, an open hem falls on it
+  const LW0 = s.loose ? 72 : B.legW0, LW1 = s.loose ? 73 : B.legW1, CUT = s.loose ? 0.036 : 0;
   for (const side of [-1, 1]) {
     const legN: React.ReactNode[] = [];
     const hip = V((side * B.legGap * SX) / 1000, -(B.yCrotch - 36) / 1000, 0), ank = V((side * B.footX) / 1000, -B.ankle / 1000, 0);
@@ -976,16 +987,16 @@ export function buildChar(s: C4, potato = false, sit: boolean | "kneel" = false)
     const at = (t: number) => (seated ? knee.clone().lerp(foot, clamp((t * LL - TH) / (LL - TH), 0, 1)) : hip.clone().lerp(ank, t));
     const pantsM = (T: TMap, qq: THREE.Quaternion) => mat(s.pants, { map: paintLeg(s, T, outerAng(qq, side)), gloss: pantsGloss, shin: 30 });
     if (seated) {
-      const rK = (B.legW0 + (B.legW1 - B.legW0) * (TH / LL)) / 2000, qT = qFrom(knee.clone().sub(hip));
-      const TT = tubeMap(hip.distanceTo(knee), B.legW0 / 2000, rK), TS = tubeMap(knee.distanceTo(foot), s.shorts ? rK * 0.8 : rK, (B.legW1 / 2000) * (s.shorts ? 0.86 : 1));
+      const rK = (LW0 + (LW1 - LW0) * (TH / LL)) / 2000, qT = qFrom(knee.clone().sub(hip));
+      const TT = tubeMap(hip.distanceTo(knee), LW0 / 2000, rK), TS = tubeMap(knee.distanceTo(foot) - CUT, s.shorts ? rK * 0.8 : rK, (LW1 / 2000) * (s.shorts ? 0.86 : 1));
       legN.push(part(TT.geo, s.shorts ? mat(s.pants, { gloss: 0.1 }) : pantsM(TT, qT), { p: arr(hip), q: qT }));
       legN.push(part(TS.geo, s.shorts ? skin : pantsM(TS, q), { p: arr(knee), q }));
-      legN.push(ball(knee, rK, s.shorts ? mat(s.pants, { gloss: 0.1 }) : mat(s.pants, { gloss: pantsGloss })));
+      legN.push(ball(knee, s.loose ? rK * 1.02 : rK, s.shorts ? mat(s.pants, { gloss: 0.1 }) : mat(s.pants, { gloss: pantsGloss })));
     } else if (s.shorts) {
       legN.push(part(tubeMap(LL, (B.legW1 / 2000) * 0.9, (B.legW1 / 2000) * 0.86).geo, skin, { p: arr(hip), q }));
       legN.push(part(tubeMap(LL * 0.42, (B.legW0 / 2000) * 1.06, (B.legW0 / 2000) * 1.04).geo, mat(s.pants, { gloss: 0.1 }), { p: arr(hip), q }));
     } else {
-      const T = tubeMap(LL, B.legW0 / 2000, B.legW1 / 2000, kn ? KN : undefined);
+      const T = tubeMap(LL - CUT, LW0 / 2000, LW1 / 2000, kn ? KN : undefined);
       legN.push(part(T.geo, pantsM(T, q), { p: arr(hip), q }));
     }
     if (kn) {
@@ -993,7 +1004,13 @@ export function buildChar(s: C4, potato = false, sit: boolean | "kneel" = false)
       legN.push(part(T3.geo, mat(mul(s.pants, 0.82), { gloss: 0.08 }), { p: arr(at(0.53)), q }));
       legN.push(ball(at(0.53 + 0.045 / LL).add(V(side * 0.026, 0, 0.012)), [0.006, 0.009, 0.004], mat("#d8b45a", { gloss: 0.9, shin: 60 }), 0.8));
     }
-    if ((s.pantsKind === "jeans" || s.pantsKind === "jogger") && !s.shorts) {
+    if (s.loose) {
+      const dn = foot.clone().sub(seated ? knee : hip).normalize();
+      const { c: hc, g: hg } = cv(256, 128, s.pants); // canvas top = the bottom edge of the hem
+      hg.fillStyle = mix(s.pants, "#ffffff", 0.4); hg.fillRect(0, 0, 256, 13);
+      hg.strokeStyle = "#e8a13a"; hg.lineWidth = 4; hg.setLineDash([9, 7]); hg.beginPath(); hg.moveTo(0, 34); hg.lineTo(256, 34); hg.stroke();
+      legN.push(part(new THREE.CylinderGeometry(0.0405, LW1 / 2000 + 0.0008, 0.06, 44, 1, true), mat(s.pants, { map: texOf(hc), gloss: 0.1 }), { p: arr(foot.clone().addScaledVector(dn, -0.026)), q }));
+    } else if ((s.pantsKind === "jeans" || s.pantsKind === "jogger") && !s.shorts) {
       const T2 = tubeMap(0.05, B.legW1 / 2000 + 0.004, B.legW1 / 2000 + 0.004);
       legN.push(part(T2.geo, mat(s.pants, { map: s.pantsKind === "jogger" ? ribTex(mul(s.pants, 0.86), 20) : ribTex(mix(s.pants, "#ffffff", 0.3), 0), gloss: 0.1 }), { p: arr(at(0.86)), q }));
     }
@@ -1040,7 +1057,7 @@ export function buildChar(s: C4, potato = false, sit: boolean | "kneel" = false)
   if (s.top === "tee") upper.push(part(new THREE.TorusGeometry(0.05, 0.011, 12, 48), mat(mul(s.topC, 0.9), { map: ribTex(mul(s.topC, 0.9), 40), gloss: 0.2 }), { p: [0, neckY, 0], r: [Math.PI / 2, 0, 0], s: [1, TZ, 1] }));
   if (s.top === "puffer" || s.top === "track") {
     const r0 = s.top === "puffer" ? 0.082 : 0.066, CL = latheMap([[r0, neckY - 0.02], [r0 * 0.98, neckY + 0.02], [r0 * 0.94, neckY + 0.045]], 10, 48);
-    upper.push(part(CL.geo, mat(s.topC, { ...TOPGLOSS[s.top] }), { s: [1, 1, TZ * 1.04] }));
+    upper.push(part(CL.geo, mat(s.topC, { ...(s.matte ? MATTE : TOPGLOSS[s.top]) }), { s: [1, 1, TZ * 1.04] }));
     upper.push(part(new RoundedBoxGeometry(0.014, 0.03, 0.006, 2, 0.003), mat("#d8dde8", { gloss: 0.9, shin: 60 }), { p: [0, neckY - 0.01, TZ * r0 + 0.006] }));
   }
   if (s.top === "argyle" || s.top === "jacket") { // the shirt (polo) collar: a band and two points
@@ -1098,7 +1115,7 @@ export function buildChar(s: C4, potato = false, sit: boolean | "kneel" = false)
     const w = (B.armW + (s.top === "puffer" ? 14 : s.top === "cardigan" || s.top === "jacket" ? 6 : 0)) / 2000;
     const L1 = B.a1 / 1000, L2 = B.a2 / 1000, up: React.ReactNode[] = [], fore: React.ReactNode[] = [], out = outerAng(Q_DOWN, side);
     if (long) {
-      const T1 = tubeMap(L1, w + 0.002, w), T2 = tubeMap(L2 * 0.92, w, w), sm = TOPGLOSS[s.top];
+      const T1 = tubeMap(L1, w + 0.002, w), T2 = tubeMap(L2 * 0.92, w, w), sm = s.matte ? MATTE : TOPGLOSS[s.top];
       up.push(part(T1.geo, mat(s.topC, { map: paintSleeve(s, T1, out, true), ...sm }), { q: Q_DOWN }));
       fore.push(part(T2.geo, mat(s.topC, { map: paintSleeve(s, T2, out, false), ...sm }), { q: Q_DOWN }));
       const shirtCuff = s.top === "jacket", TC = tubeMap(L2 * (shirtCuff ? 0.1 : 0.16), w + (shirtCuff ? 0.001 : 0.003), w + (shirtCuff ? 0.001 : 0.003));
@@ -1211,7 +1228,7 @@ export function buildChar(s: C4, potato = false, sit: boolean | "kneel" = false)
   }
   if ((Object.keys(CUTS) as string[]).includes(s.hair)) for (const h of hairCut(HM, s.hair as HairCut, s.hairC, s.skin)) head.push(part(PT ? warpGeo(h.geo, warp) : h.geo, h.m, { s: [1, 1, HZ], lw: h.lw }));
   if (s.hair === "minicurl") {
-    // the presenter's new cut: short and tight, one hair mass covered in small round curls (bumps merged into the surface,
+    // the small-curl cut: short and tight, one hair mass covered in small round curls (bumps merged into the surface,
     // so the ink only draws the curly outline), a curl stroke painted on each bump, a scalloped fringe, shorter sides
     const prof = headProfile().filter(([, y]) => y >= 0.012).map(([r, y]) => [r * 1.025, y * 1.025] as V2);
     const geo = latheMap(prof, 70, 150).geo.clone();
@@ -1453,7 +1470,7 @@ export function lollipop() {
   );
 }
 /** a lollipop IN the mouth (mouth space, MOUTH): only the stick comes out of the lips, tilted down to one side; the candy is
- *  hidden in the head and pushes the cheek out on that side (chess short, 2026-12-13: the candy used to poke through the face) */
+ *  hidden in the head and pushes the cheek out on that side (chess short: the candy used to poke through the face) */
 export function lollipopInMouth(skin: string) {
   const sk = mat(skin, { gloss: 0.16, shin: 70, hi: 0.3, hatch: 0.1, soft: 0.3, shK: 0.62 }); // the head's own skin material
   return (
@@ -1545,18 +1562,15 @@ export function penProp() {
 }
 
 // ------------------------------------------------------------------ sheets
-/** the presenter's new design (author's request, 2026-12-12): thin rounded glasses, short hair with small curls */
-export const PRESENTER_V2: Partial<C4> = {}; // starter kit: the generic presenter of CAST4 as is (design your own)
-/** the presenter's look from 2026-12-17 (the author's pick): the fluffy wavy cut from his reference photo, in chestnut */
-export const PRESENTER_V3: Partial<C4> = { hair: "fluffy2", hairC: "#6e4527" }; // an alternative look for the sheets
-/** the shorts finished with the curly cut (chess, North Korea) keep it: a re-render must look like what was published */
-export const CAST3_V2: C4[] = CAST4.map((c) => (c.key === "presenter" ? { ...c, ...PRESENTER_V2 } : c));
-/** every new short: the presenter's current look. The author went back to the small curls on 2026-12-18
- *  (« je suis vraiment pas fan » of the fluffy chestnut cut), so CAST3 is the V2 look again; PRESENTER_V3 stays for the sheets. */
+/** your presenter: hair, glasses, skin, clothes (overrides of the generic one in CAST4, paint2d.tsx). One look for the whole channel. */
+export const PRESENTER_V2: Partial<C4> = {};
+/** the cast used by every short */
 export const CAST3: C4[] = CAST4.map((c) => (c.key === "presenter" ? { ...c, ...PRESENTER_V2 } : c));
 const MODEL_H = -(CY - B.H / 2) / 1000;
 /** a character whose feet land at screen (x, y) (1080x1920 px) and whose model is px pixels tall */
-export type Item = { s: C4; sit?: boolean | "kneel"; headK?: number; expr?: FaceExpr; x: number; y: number; px: number; potato: boolean; rotY?: number; ground?: boolean };
+export type Item = { s: C4; sit?: boolean | "kneel"; headK?: number; expr?: FaceExpr; x: number; y: number; px: number; potato: boolean; rotY?: number; ground?: boolean;
+  /** channel art: a full pose instead of the sheet's one; or a prop instead of the character (tilt: its rotation) */
+  pose?: Pose; node?: React.ReactNode; tilt?: V3 };
 const place = (it: Item) => { const d = (F * MODEL_H) / it.px; return V(((it.x - 540) * d) / F, (-(it.y - 960) * d) / F, -d); };
 const contactTex = (() => {
   let t: THREE.CanvasTexture | null = null;
@@ -1581,7 +1595,7 @@ const Scene: React.FC<{ items: Item[] }> = ({ items }) => {
   const chars = useMemo(() => items.map((it, i) => (
     <group key={i} position={arr(P[i])}>
       {it.ground !== false && <mesh position={[0.02, 0.002, 0.01]} rotation={[-Math.PI / 2 + beta, 0, 0]}><planeGeometry args={[0.42 * it.s.h, 0.2 * it.s.h]} /><meshBasicMaterial map={contactTex()} transparent depthWrite={false} /></mesh>}
-      <group scale={it.s.h} rotation={[0, it.rotY ?? 0, 0]}><CharRig b={buildChar(it.s, it.potato, it.sit)} headK={it.headK} pose={it.expr ? { ...pose2D(it.s), face: { e: it.expr } } : pose2D(it.s)} /></group>
+      {it.node ? <group rotation={it.tilt ?? [0, 0, 0]}>{it.node}</group> : <group scale={it.s.h} rotation={[0, it.rotY ?? 0, 0]}><CharRig b={buildChar(it.s, it.potato, it.sit)} headK={it.headK} pose={it.pose ?? (it.expr ? { ...pose2D(it.s), face: { e: it.expr } } : pose2D(it.s))} /></group>}
     </group>
   )), [items]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
@@ -1608,9 +1622,10 @@ const Tag: React.FC<{ x: number; y: number; text: string }> = ({ x, y, text }) =
   <div style={{ position: "absolute", left: x, top: y, transform: "translateX(-50%)", background: "#241726", color: "#fff7e8", borderRadius: 14,
     padding: "8px 18px", fontFamily: LAB_FONT, fontWeight: 900, fontSize: 30, letterSpacing: 1, whiteSpace: "nowrap" }}>{text}</div>
 );
-export const Canvas3D: React.FC<{ items: Item[] }> = ({ items }) => (
+/** w: a wider canvas (x = 540 stays its centre, 1920 px high) */
+export const Canvas3D: React.FC<{ items: Item[]; w?: number }> = ({ items, w = 1080 }) => (
   <AbsoluteFill>
-    <ThreeCanvas width={1080} height={1920} shadows flat gl={{ antialias: true, alpha: true }} camera={{ position: [0, 0, 0], rotation: [0, 0, 0], fov: FOV, near: 0.1, far: 60 }}>
+    <ThreeCanvas width={w} height={1920} shadows flat gl={{ antialias: true, alpha: true }} camera={{ position: [0, 0, 0], rotation: [0, 0, 0], fov: FOV, near: 0.1, far: 60 }}>
       <Scene items={items} />
     </ThreeCanvas>
   </AbsoluteFill>
@@ -1630,26 +1645,21 @@ export const Crayon3DSheet: React.FC<{ potato?: boolean; title?: string; line?: 
   </AbsoluteFill>
 );
 
-/** the presenter's model sheet: full body (round / potato head) or 4 portraits (front and 3/4, round and potato) */
+/** the presenter's model sheet: full body (front, 3/4, back, seated) or 4 portraits (front, 3/4, profile, back) */
 export const Presenter3DSheet: React.FC<{ mode: "body" | "bust" }> = ({ mode }) => {
-  const s = CAST3.find((c) => c.key === "presenter")!;
-  const headPx = 330, bustPx = headPx / (B.W / 1000 / MODEL_H), headUp = (CYW / MODEL_H) * bustPx;
-  const items: Item[] = mode === "body"
-    ? [{ s, x: 330, y: 1840, px: 1020, potato: false }, { s, x: 800, y: 1840, px: 1020, potato: true }]
-    : [[270, 640, false, 0], [800, 640, false, -0.62], [270, 1420, true, 0], [800, 1420, true, -0.62]].map(([x, y, potato, rotY]) =>
-      ({ s, x: x as number, y: (y as number) + headUp, px: bustPx, potato: potato as boolean, rotY: rotY as number, ground: false }));
+  const s0 = CAST3.find((c) => c.key === "presenter")!, s: C4 = { ...s0, arms: [[14, 6], [14, 6]] };
+  const { px, up } = bust(330), body = mode === "body";
+  const two = (y: number, a: Partial<Item>, b: Partial<Item>): Item[] => [a, b].map((o, i) => ({ s, x: i ? 800 : 280, y: body ? y : y + up, px: body ? 740 : px, potato: false, ground: body, ...o }));
   return (
     <AbsoluteFill style={{ background: "#c9c2e0" }}>
-      <Img src={staticFile("stylelab/bg_cite.jpg")} style={{ width: 1080, height: 1920, objectFit: "cover", filter: mode === "bust" ? "blur(14px) brightness(1.05)" : undefined, transform: mode === "bust" ? "scale(1.06)" : undefined }} />
-      <Canvas3D items={items} />
+      <Img src={staticFile("stylelab/bg_cite.jpg")} style={{ width: 1080, height: 1920, objectFit: "cover", filter: "blur(14px) brightness(1.05)", transform: "scale(1.06)" }} />
+      <Band items={two(body ? 1010 : 660, { s: s0 }, { rotY: -0.62 })} top={200} bottom={1080} />
+      <Band items={two(body ? 1850 : 1440, body ? { rotY: Math.PI } : { rotY: -Math.PI / 2 }, body ? { rotY: -0.62, sit: true, ground: false } : { rotY: Math.PI })} top={1090} bottom={1920} />
       <Label title="PRÉSENTATEUR" line="ton présentateur : même visage, coiffure et tenue dans chaque vidéo" />
-      {mode === "body"
-        ? <><Tag x={330} y={1850} text="TÊTE RONDE" /><Tag x={800} y={1850} text="TÊTE PATATE" /></>
-        : <><Tag x={540} y={300} text="TÊTE RONDE · FACE ET 3/4" /><Tag x={540} y={1080} text="TÊTE PATATE · FACE ET 3/4" /></>}
     </AbsoluteFill>
   );
 };
-/** the presenter's new cut (author, 2026-12-17): the 3 proposals side by side (front and 3/4), or one of them from 4 sides */
+/** haircuts for the presenter: 3 of them side by side (front and 3/4), or one of them from 4 sides */
 const CUT_INFO: Record<HairCut, [string, string]> = {
   curtain: ["A · RIDEAU", "raie au milieu, deux mèches qui encadrent le front"],
   flow: ["B · MI-LONG", "raie au milieu, lisses jusqu'à la mâchoire"],
@@ -1657,13 +1667,13 @@ const CUT_INFO: Record<HairCut, [string, string]> = {
   surf: ["B2 · SURFEUR LÉGER", "le mi-long avec des vagues légères, pointes en bataille"],
   surf2: ["B3 · SURFEUR ONDULÉ", "plus de vagues et de volume, pointes qui rebiquent"],
   surf3: ["B4 · PETITE HOUPPETTE", "le B3, la raie soulevée en deux petits arrondis qui repartent en arrière"],
-  fluffy2: ["FLUFFY ONDULÉ", "d'après ta photo : sans raie, volume, vagues souples, frange en mèches, pointes qui rebiquent"],
+  fluffy2: ["FLUFFY ONDULÉ", "sans raie, volume, vagues souples, frange en mèches, pointes qui rebiquent"],
   fluffy: ["FLUFFY", "court et lisse, volume aéré, frange en mèches, côtés jusqu'aux oreilles"],
   surf4: ["B5 · HOUPPETTE MARQUÉE", "le B3, deux arrondis plus hauts, mèches balayées vers l'arrière"],
 };
-/** the sheets as they were shown: from the presenter with his former look, only the cut (and maybe the colour) changed */
-const withCut = (cut: HairCut, hairC?: string): C4 => { const p = CAST3_V2.find((c) => c.key === "presenter")!; return { ...p, hair: cut, hairC: hairC ?? p.hairC, arms: [[14, 6], [14, 6]] }; };
-const bust = (headPx: number) => { const px = headPx / (B.W / 1000 / MODEL_H); return { px, up: (CYW / MODEL_H) * px }; };
+/** the presenter with another cut (and maybe another colour) */
+const withCut = (cut: HairCut, hairC?: string): C4 => { const p = CAST3.find((c) => c.key === "presenter")!; return { ...p, hair: cut, hairC: hairC ?? p.hairC, arms: [[14, 6], [14, 6]] }; };
+export const bust = (headPx: number) => { const px = headPx / (B.W / 1000 / MODEL_H); return { px, up: (CYW / MODEL_H) * px }; };
 /** one band of the sheet: its own canvas, clipped to [top, bottom] so the bodies never run into the next row */
 const Band: React.FC<{ items: Item[]; top: number; bottom: number }> = ({ items, top, bottom }) => (
   <AbsoluteFill style={{ clipPath: `inset(${top}px 0 ${1920 - bottom}px 0)` }}><Canvas3D items={items} /></AbsoluteFill>

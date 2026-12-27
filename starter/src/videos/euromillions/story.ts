@@ -1,5 +1,5 @@
 // Timeline of « Pourquoi gagner à l'EuroMillions serait la pire chose qui puisse t'arriver ? » (breakdown v1 validated on
-// 2026-12-18, shorts/euromillions/SCRIPT.md §3). EVERYTHING is anchored to the words of shorts/euromillions/voice/words.json.
+//, shorts/euromillions/SCRIPT.md §3). EVERYTHING is anchored to the words of shorts/euromillions/voice/words.json.
 // The film is a LOOP: the last shot is you coming out of the FDJ with the giant cheque = frame 0 (the voice ends on
 // « …quand quelqu'un te demandera » and frame 0 says « Pourquoi gagner à l'EuroMillions… »).
 // Sets far apart in one scene (x offsets of 300 m, fog hides the others):
@@ -95,9 +95,9 @@ export const CHQ = { w: 1.2, h: 0.56 };
 export const T = {
   vanIn: 0.9, vanStop: W.pire + 0.12, slide: W.pire + 0.32, jump: W.chose + 0.3, grab: W.arriverE - 0.12, lift: W.arriverE + 0.08,
   inVan: W.arriverE + 0.82, shut: W.arriverE + 0.98, go: W.arriverE + 1.12,
-  pause: W.arriverE + 0.38, // the pause falls while they carry you, before you are in the van (author, v2 feedback 2026-12-18)
+  pause: W.arriverE + 0.38, // the pause falls while they carry you, before you are in the van
   roll: 0, hostIn: 0, // set below
-  zoom: W.tu - 0.03, // the zoom out starts on « tu te… » (author, 2026-12-18)
+  zoom: W.tu - 0.03, // the zoom out starts on « tu te… »
   envelope: W.deja + 0.1, pocket: W.anonyme + 0.05, push: W.chequeW + 0.05, lens: W.photoW - 0.05, selfie: W.story + 0.02, putAway: W.storyW + 0.3,
   file: W.fdj - 0.15, shut14: W.nom + 0.1, lock: W.nom + 0.55, shh: W.accord - 0.05,
   zip: W.parles - 0.3, friendIn: W.on - 0.45, hug: W.meilleur - 0.15,
@@ -106,10 +106,10 @@ export const T = {
   tear: W.demissionW + 0.05, car: W.lamboW - 0.15, drawerShut: W.lamboE - 0.05,
   finger: W.derniere - 0.1,
   hand: W.maintenant + 0.25, doorsU: -0.35,
-  stopL: W.huit + 0.8, jumpL: W.huit + 0.95, // v3 (author: the bin-man scene « 10 fois mieux »): the bin, the lift, the tip all fit before « éboueur » ends
+  stopL: W.huit + 0.8, jumpL: W.huit + 0.95, // v3: the bin, the lift, the tip all fit before « éboueur » ends
 };
 T.roll = T.pause + 0.04; T.hostIn = T.pause + 0.12;
-/** the fireworks when you brandish the cheque (shot 1 time, s): each shell is launched 0.3 s before it bursts (author, v2 feedback) */
+/** the fireworks when you brandish the cheque (shot 1 time, s): each shell is launched 0.3 s before it bursts */
 export const FW: { t: number; p: V3; c: string }[] = [
   { t: 0.62, p: [DX - 1.25, 3.0, 1.7], c: "#ffd25a" }, { t: 0.78, p: [DX + 0.85, 3.25, 1.5], c: "#ff5aa8" }, { t: 0.96, p: [DX - 0.2, 3.7, 1.1], c: "#5ae8ff" },
 ];
@@ -159,7 +159,7 @@ export const lightOf = (id: number) => shotById(id).light;
 export const A = (id: number) => shotById(id).a / FPS;
 export const E = (id: number) => shotById(id).b / FPS;
 
-/** shot 27: you take the three jars out from under the table and set them in front of you, one by one (author, v2
+/** shot 27: you take the three jars out from under the table and set them in front of you, one by one (v2
  *  feedback: no lip sync here; « il sort les 3 pots qu'il pose devant lui »). HOME-local position of jar i at t, or null
  *  while it is still in your lap (unseen); the jars stand at (JAR_X[i], 0.842, JAR_Z) after */
 export const JAR_T = [0.12, 0.62, 1.12], JAR_DUR = 0.46;
@@ -176,7 +176,7 @@ export const jarAt = (id: number, i: number, t: number, x: number, z: number): V
 };
 
 /** the loop: time around the moment you come out of the doors; shot 33 = the end of the film, shot 1 = its start */
-export const U0 = 0.25; // frame 0 is a step after the doorway: the cheque is up sooner (author, v2 feedback: get to the kidnapping faster)
+export const U0 = 0.25; // frame 0 is a step after the doorway: the cheque is up sooner
 export const loopU = (id: number, t: number) => (id === 33 ? t - END : t) + U0;
 
 // ---------------- you coming out of the doors (FDJ-local), u = loopU: the doors open from u = -0.35, you are in the doorway at u = 0
@@ -267,7 +267,7 @@ const fr = (c: V3, az: number, el: number, w: number, v = 40): [V3, V3, number] 
 };
 const Dk = (x: number, y: number, z: number): V3 => Fd(DESK.x + x, y, DESK.z + z);
 /** the opening frame (and the last one): you in the doorway, the cheque up */
-const K0: [V3, V3, number] = fr(Fd(DX - 0.3, 1.5, 1.5), 0, 7, 3.6, 32); // nearly level, facing you (author, v2 feedback: less from above)
+const K0: [V3, V3, number] = fr(Fd(DX - 0.3, 1.5, 1.5), 0, 7, 3.6, 32); // nearly level, facing you
 /** shot 1: the frontal shot, nearly level; the van brakes across the frame in front of you, and on its stop a cut to the
  *  pavement (its door opens on the shop side, unseen from the street) */
 const CUT1 = T.vanStop + 0.06, SIDE1: [V3, V3, number] = [Fd(DX - 8.6, 1.75, 0.95), Fd(DX - 0.6, 1.15, 3.4), 43]; // down the pavement: you and the van door both in frame
@@ -281,7 +281,7 @@ const keysOf = (id: number): Key[] => {
     case 4: return [[a, St(0, BACK.y, 0), St(0, BACK.y, BACK.z), BACK.fov], [T.hostIn + 0.2, St(0, BACK.y, 0), St(0, BACK.y, BACK.z), BACK.fov], [b, St(0, BACK.y, -0.35), St(0, BACK.y, BACK.z), BACK.fov]];
     case 7: return [[a, ...fr(Bd(-0.02, 1.27, -0.3), 20, 12, 0.85, 34)], [b, ...fr(Bd(-0.02, 1.28, -0.32), 18, 11, 0.68, 31)]];
     case 8: return [[a, ...fr(Fd(DX - 1.32, 1.28, 2.38), -28, 4, 1.35, 36)], [b, ...fr(Fd(DX - 1.32, 1.3, 2.38), -26, 4, 1.15, 34)]];
-    // under the lobby ceiling (3.4 m): from above it, its plane hid every outline for the first second (author, v2 feedback)
+    // under the lobby ceiling (3.4 m): from above it, its plane hid every outline for the first second
     case 9: return [[a, ...fr(Dk(0, 0.95, 0.1), 118, 25, 1.95, 38)], [b, ...fr(Dk(0, 0.98, 0.15), 120, 24, 1.7, 36)]];
     case 10: return [[a, ...fr(Dk(0.45, 1.1, 0.6), -80, 9, 2.0, 40)], [b, ...fr(Dk(0.35, 1.1, 0.6), -78, 8, 1.75, 38)]];
     case 11: return [[a, ...fr(Fd(DX + 0.25, 1.35, 1.15), 12, 5, 1.75, 40)], [b, ...fr(Fd(DX + 0.2, 1.38, 1.15), 10, 5, 1.5, 38)]];
@@ -291,7 +291,7 @@ const keysOf = (id: number): Key[] => {
       [T.shh - 0.15, ...fr(Dk(0.02, 1.22, -0.48), 12, 6, 1.0, 34)], [b, ...fr(Dk(0.02, 1.24, -0.48), 12, 6, 0.88, 32)]];
     case 15: return [[a, Sg(1.2, 1.7, 6.6), Sg(0, 1.45, 0), 34], [b, Sg(-1.0, 1.55, 5.3), Sg(0, 1.4, 0), 34]];
     case 16: return [[a, ...fr(Hm(0.85, 1.05, -0.25), -35, 12, 2.3, 44)], [b, ...fr(Hm(1.0, 1.1, -0.15), -38, 11, 1.9, 42)]];
-    // further back (author, v2 feedback: « un petit peu trop zoomé »): the two of them from the knees up
+    // further back: the two of them from the knees up
     case 17: return [[a, Hm(0.0, 1.65, 3.1), Hm(2.0, 1.35, 0.9), 42], [T.hug - 0.2, Hm(-0.15, 1.6, 3.2), Hm(1.4, 1.2, 0.55), 42], [b, Hm(-0.05, 1.58, 3.05), Hm(1.3, 1.2, 0.55), 40]];
     case 18: return [[a, Fl(0.7, 1.6, 6.6), Fl(0, 1.75, 0.4), 40], [b, Fl(0.5, 1.6, 5.7), Fl(0, 1.8, 0.4), 37]];
     case 19: return [[a, ...fr(Fl(0.3, 1.25, 1.0), 60, 12, 1.6, 40)], [b, Fl(9.5, 4.2, 10.5), Fl(2.2, 0.8, 3.0), 46]];

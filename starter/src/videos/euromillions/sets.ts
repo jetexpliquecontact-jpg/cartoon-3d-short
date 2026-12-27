@@ -44,7 +44,7 @@ const card = (R: THREE.Object3D, t: THREE.Texture, w: number, h: number, p: V3, 
   const m = basicM ? new THREE.MeshBasicMaterial({ map: t, ...o }) : lam("emcard" + t.uuid, () => ({ map: t, ...o }));
   const c = add(R, PL(w, h), m, p, [rx, yaw, 0], false); c.layers.set(NOINK); return c;
 };
-// ---------------- small props for the detail pass (author, 2026-12-18: « plus de détails dans les décors »)
+// ---------------- small props for the detail pass
 const clockTex = () => ctex("em_clock", 256, 256, (g) => {
   g.clearRect(0, 0, 256, 256); g.fillStyle = "#fbfaf6"; g.beginPath(); g.arc(128, 128, 118, 0, Math.PI * 2); g.fill(); g.lineWidth = 14; g.strokeStyle = "#2a2a32"; g.stroke();
   g.fillStyle = "#2a2a32"; for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6; g.save(); g.translate(128 + Math.sin(a) * 92, 128 - Math.cos(a) * 92); g.rotate(a); g.fillRect(-4, -10, 8, i % 3 ? 14 : 24); g.restore(); }
@@ -272,7 +272,7 @@ const buildFDJ = (R: THREE.Object3D, S: Partial<Sets>) => {
     const w = add(R, PL(x1 - x0 - 1.2, 2.2), basic("#2a3a5a"), O((x0 + x1) / 2, 1.5, 0.01), [0, 0, 0], false); w.layers.set(NOINK);
     card(R, textTex("lbl" + key, 1024, 160, c, [[label, 0.55, "#ffffff", 100]]), x1 - x0 - 1.0, 0.5, O((x0 + x1) / 2, SHOP.h + 0.3, 0.02), 0);
   };
-  shopN(-20, SHOP.x0 - 0.07, "ph", "#2f8a5a", "PHARMACIE"); shopN(SHOP.x1 + 0.07, 16, "bk", "#a8553f", "BOULANGERIE"); // ends kept behind the lobby walls (author v3: the green poked through the corner)
+  shopN(-20, SHOP.x0 - 0.07, "ph", "#2f8a5a", "PHARMACIE"); shopN(SHOP.x1 + 0.07, 16, "bk", "#a8553f", "BOULANGERIE"); // ends kept behind the lobby walls
   const awn = ctex("em_awning", 512, 256, (g) => { for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? "#f4efe4" : "#c9362c"; g.fillRect(i * 32, 0, 32, 256); } });
   { const a = add(R, PL(16 - SHOP.x1 - 0.6, 1.3), lam("emawn", () => ({ map: awn, side: THREE.DoubleSide })), O((SHOP.x1 + 16) / 2, 2.85, 0.6), [-1.0, 0, 0]); a.castShadow = true; }
   // the lobby: floor, walls, ceiling with light panels, posters, the counter, the agent's desk, chairs, plants
@@ -298,7 +298,7 @@ const buildFDJ = (R: THREE.Object3D, S: Partial<Sets>) => {
   block(R, DESK.w, 0.05, DESK.d, col("deskTop", "#fafafa"), D(0, DESK.h - 0.05, 0)); block(R, DESK.w - 0.06, 0.14, 0.04, col("deskFront", "#22305e"), D(0, DESK.h - 0.19, DESK.d / 2 - 0.03)); // a skirt only: the knees go under
   block(R, 0.04, DESK.h - 0.05, DESK.d - 0.04, col("deskFront", "#22305e"), D(-DESK.w / 2 + 0.03, 0, 0)); block(R, 0.04, DESK.h - 0.05, DESK.d - 0.04, col("deskFront", "#22305e"), D(DESK.w / 2 - 0.03, 0, 0));
   card(R, textTex("deskLogo", 512, 160, "#22305e", [["FDJ", 0.55, "#ffffff", 120]]), 0.36, 0.11, D(0, DESK.h - 0.12, DESK.d / 2 - 0.008), 0);
-  { // her screen faces her (author v3: it was turned the wrong way): light grey back toward the customer, the lit display on her side
+  { // her screen faces her: light grey back toward the customer, the lit display on her side
     const g = new THREE.Group(); g.position.set(...D(-0.38, DESK.h, -0.24)); g.rotation.y = -0.85; R.add(g); const shell = col("monShell", "#cfd4dc");
     block(g, 0.52, 0.33, 0.035, shell, [0, 0.16, 0]); block(g, 0.3, 0.2, 0.04, shell, [0, 0.21, 0.035]); block(g, 0.05, 0.17, 0.04, shell, [0, 0, 0.06]); block(g, 0.22, 0.015, 0.16, shell, [0, 0, 0.04]);
     const scr = add(g, PL(0.48, 0.29), basic(new THREE.Color(0.38, 0.62, 0.95)), [0, 0.325, -0.0185], [0, Math.PI, 0], false); scr.layers.set(NOINK);
@@ -591,7 +591,7 @@ const buildFlo = (R: THREE.Object3D, _S: Partial<Sets>) => {
   const roof = new THREE.Mesh(new THREE.ConeGeometry(6.6, 2.0, 4, 1), col("floRoof", "#7a5a5a")); roof.position.set(...O(0, 4.9, -4.2)); roof.rotation.y = Math.PI / 4; roof.scale.set(1.05, 1, 0.82); roof.castShadow = true; R.add(roof);
   block(R, 9.4, 0.5, 2.6, col("porchBase", "#f4f2ec"), O(0, 0, -0.1)); // the porch floor at 0.5
   floor(R, "porchF", () => woodTex("porch", "#c8a880"), -4.6, 4.6, -1.4, 1.2, 0.505, 1.2);
-  for (const x of [-4.4, -0.85, 1.6, 4.4]) block(R, 0.16, 2.7, 0.16, col("porchPost", "#ffffff"), O(x, 0.5, 1.05)); // no post between the brothers (author v3)
+  for (const x of [-4.4, -0.85, 1.6, 4.4]) block(R, 0.16, 2.7, 0.16, col("porchPost", "#ffffff"), O(x, 0.5, 1.05)); // no post between the brothers
   block(R, 9.4, 0.25, 2.7, col("porchRoof", "#f4f2ec"), O(0, 3.2, -0.05));
   // the steps on the right of the door; the two brothers sit on the edge of the porch on the left, their feet on the lawn
   for (let i = 0; i < 3; i++) block(R, 1.5, 0.5 - i * 0.17, 0.32, col("step", "#ece8de"), O(0.55, 0, 1.35 + i * 0.32));
@@ -603,7 +603,7 @@ const buildFlo = (R: THREE.Object3D, _S: Partial<Sets>) => {
   palm(R, O(-6.2, 0, 1.6), 6.4, 0.1); palm(R, O(6.8, 0, 0.4), 7.2, -0.14); palm(R, O(15, 0, 2.2), 6.6, 0.08); palm(R, O(-16, 0, 2.6), 7.0, -0.1); palm(R, O(26, 0, 2.0), 6.8, 0.12);
   cyl(R, 0.05, 0.05, 1.05, col("mailPost", "#ffffff"), O(-2.2, 0, 3.4)); block(R, 0.5, 0.26, 0.22, col("mailbox", "#2a5ac8"), O(-2.2, 1.05, 3.4));
   for (let x = -14; x < 14; x += 0.5) if (Math.abs(x) > 1.6) block(R, 0.08, 0.8, 0.04, col("fence", "#ffffff"), O(x, 0, 3.05));
-  for (const s of [-1, 1]) block(R, 12.4, 0.06, 0.05, col("fence", "#ffffff"), O(s * 7.8, 0.62, 3.05)); // the top rail stops at the gate (author v3: nothing across the brothers)
+  for (const s of [-1, 1]) block(R, 12.4, 0.06, 0.05, col("fence", "#ffffff"), O(s * 7.8, 0.62, 3.05)); // the top rail stops at the gate
   const hc = ["#f2d08a", "#f0a8a0", "#a8e0c0", "#e0c0f0", "#f6e6b0"];
   for (let i = 0; i < 5; i++) { const x = 13 + i * 11; block(R, 8, 3.2, 7, col("floH" + i, hc[i]), O(x, 0, -4.5)); const rf = new THREE.Mesh(new THREE.ConeGeometry(6, 1.8, 4, 1), col("floRoof" + i, "#8a6a5a")); rf.position.set(...O(x, 4.1, -4.5)); rf.rotation.y = Math.PI / 4; rf.scale.set(1, 1, 0.85); R.add(rf); }
   for (let i = 0; i < 3; i++) { const x = -14 - i * 11; block(R, 8, 3.2, 7, col("floHl" + i, hc[(i + 2) % 5]), O(x, 0, -4.5)); }
@@ -703,7 +703,7 @@ const buildUK = (R: THREE.Object3D, S: Partial<Sets>) => {
   block(R, 70, 0.35, 0.6, col("ukGutter", "#3a3a44"), O(0, 6.4, -0.3)); block(R, 70, 6.8, 6, col("ukMass", "#8a4a36"), O(0, 0, -3.4), 0, false);
   for (let i = 0; i < 8; i++) { const x = -30 + i * 8; const g = new THREE.Group(); g.position.set(...O(x + (i % 2) * 1.2, 0, 0.6)); R.add(g); block(g, 0.6, 1.0, 0.7, col("wheelie" + (i % 3), ["#2a2a30", "#3a6a3a", "#2a5a8a"][i % 3]), [0, 0, 0]); block(g, 0.64, 0.06, 0.74, col("wheelieLid" + (i % 3), ["#1c1c22", "#2f5a2f", "#1f4a7a"][i % 3]), [0, 1.0, 0]); }
   for (let i = 0; i < 6; i++) { const x = -30 + i * 12; const g = new THREE.Group(); g.position.set(...O(x, 0, 12)); R.add(g); block(g, 8, 6.2, 4, col("ukFar" + (i % 3), ["#9a5040", "#a86a50", "#8a4a40"][i % 3]), [0, 0, 0], 0, false); }
-  // the refuse lorry (author v3: « la scène de l'éboueur, 10 fois mieux »): a white cab-over with a big windscreen, the green body
+  // the refuse lorry: a white cab-over with a big windscreen, the green body
   // with ribs and the council livery, the rear hopper (its black mouth, a steel lip, red and yellow chevrons), rear lights, amber
   // beacons that flash (world.ts), the back steps with yellow grab rails, three axles; the bin lift is its own group (world.ts)
   const Tk = new THREE.Group(); R.add(Tk); S.truck = Tk;
@@ -833,7 +833,7 @@ const buildParty = (R: THREE.Object3D, S: Partial<Sets>) => {
   }
 };
 
-/** the fireworks and the confetti of the opening (author, v2 feedback: « des confettis qui sortent de feux d'artifice »):
+/** the fireworks and the confetti of the opening:
  *  unlit, no ink, posed in world.ts. Sparks: SPARKS per shell + one launch streak per shell; the streaks are HDR (bloom). */
 export const SPARKS = 56, NCONF = 3 * 110;
 const CONFC = ["#e0392c", "#2a5ac8", "#f2c230", "#2bb3a0", "#ff5aa8", "#ffffff", "#8a4ad8", "#ff8a2a"];
@@ -851,7 +851,7 @@ const buildFx = (R: THREE.Object3D, S: Partial<Sets>) => {
 };
 
 
-// ---------------- the richness pass (author, v2 feedback 2026-12-18: « la ville plus détaillée, il y a des parties vides »,
+// ---------------- the richness pass (a fuller town, no empty parts;
 // « fais en sorte que les environnements soient riches »). Everything is placed off the cameras' sight lines (checked on stills).
 const tubeAB = (R: THREE.Object3D, a: V3, b: V3, m: THREE.Material, r = 0.022) => {
   const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), L = d.length();
@@ -1043,7 +1043,7 @@ const richUK = (R: THREE.Object3D) => {
   for (const [x, c] of [[-20, "#3a5a8a"], [-12, "#e8e6e0"], [-3, "#2f6a4a"], [26, "#c9302c"]] as [number, string][]) car(R, O(x, -0.12, 8.6), Math.PI, c, "uk" + c.slice(1));
 };
 
-/** the author's McLaren 720S (CGTrader « McLaren 720s Basic Model » by FrostyStar, free, Royalty Free License (no AI); STL in
+/** an optional McLaren 720S (CGTrader « McLaren 720s Basic Model » by FrostyStar, free, Royalty Free License (no AI); STL in
  *  metres, z up, nose at -y, one solid piece). Loaded by Euromillions.tsx when the file is in public/. The piece is split by
  *  triangle position into body / tyres / rims / glass / lights so it does not read as a one-colour toy. */
 export const MCLAREN_FILE = "euromillions/cars/mclaren720s.stl";

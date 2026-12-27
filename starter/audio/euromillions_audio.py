@@ -12,14 +12,7 @@ import numpy as np
 from dsp import SR, TAU, ns, tt, dbg, rng, lp, hp, bp, colored, fades, place, pan, st, phase, read_wav, write_wav, integrated, momentary_max, true_peak, smooth_noise, make_ir, convolve_st
 from instruments import m2f, pluck, vibes, glock, musicbox, pad, brass, cymbal, timpani, brush, snare, whistle
 from sfx_gen import whoosh, clink, rattle, creak, boot, crickets, breeze, oof
-from gimli_audio import thump, squeal, race_car, speech_mask, limiter
-from echecs_audio import addin, cloth, key_click, floor_step
-from joconde_audio import paper
-from fromage_audio import page_flip
-from grillepain_audio import chatter, crowd
-from walkie_audio import engine, ka_ching
-from train_audio import hiss
-from locataire_audio import city
+from bruits import thump, squeal, race_car, speech_mask, limiter, addin, cloth, key_click, floor_step, paper, page_flip, chatter, crowd, engine, ka_ching, hiss, city
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHORT = os.path.join(ROOT, "shorts", "euromillions")
@@ -150,10 +143,10 @@ def build_sfx():
     for a, b in ((A[8], E[8]), (A[11], E[13])):
         place(S, fades(city(b - a, R) * 0.6, 0.02, 0.02), a)
     # ---- shot 1: the doors close behind you, the van brakes, the door slides, they jump, a scuffle, the van goes
-    # (own buffer, cut dead at the pause: since v3 the pause falls while they lift you, before the van; author v2)
+    # (own buffer, cut dead at the pause: since v3 the pause falls while they lift you, before the van)
     S1 = buf()
     place(S1, glass_door(R, False), 1.15, 0.5)
-    for k, fwt in enumerate(J["FW"]):  # the fireworks of the opening (author v2): launch, then a light burst
+    for k, fwt in enumerate(J["FW"]):  # the fireworks of the opening: launch, then a light burst
         place(S1, pan(fw_launch(R), (-0.4, 0.4, 0.0)[k % 3]), fwt - 0.32, 0.22)
         place(S1, pan(fw_burst(R), (-0.4, 0.4, 0.0)[k % 3]), fwt, 0.42)
     steps(S1, 0.05, 0.85, 0.36, R, 0.25)  # you walk out of the doors until u = 1.05 (t = 0.8), then stand
@@ -239,7 +232,7 @@ def build_sfx():
     # ---- eight years later: the bin lorry stops (air brakes), he jumps, the bin rolls
     place(S, pan(engine(E[31] - A[31], R, 46, 42), 0.3), A[31], 0.7)
     place(S, pan(hiss(R, 0.6, 1.4), 0.3), T["stopL"] - 0.05, 0.7)
-    # v3 (author: the scene « 10 fois mieux »): he lands, takes the bin, wheels it down the kerb onto the lift; the lift whines up,
+    # v3: he lands, takes the bin, wheels it down the kerb onto the lift; the lift whines up,
     # the bin tips, the lid bangs, the rubbish tumbles into the hopper (times from BIN in story.ts, after the jump)
     jl, B = T["jumpL"], J["BIN"]
     place(S, thump(R, 90, 0.25, 1.0), jl + B["land"], 0.7); place(S, boot(R, 1.0), jl + B["land"], 0.4)

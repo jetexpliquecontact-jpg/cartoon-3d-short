@@ -1,4 +1,4 @@
-// TikTok-style captions (author's test, 2026-12-09, first used on « L'Everest pour une fille ? »): a heavy sans-serif, white
+// TikTok-style captions: a heavy sans-serif, white
 // words with a thin black outline and a soft shadow, and the ACCENT words (the punch words of the line) in black on a white
 // rounded box. 1-3 words at a time (same grouping as Captions.tsx); each group pops in, the word being spoken swells a little.
 // Same safe band as Captions.tsx (above the bottom UI, left of the right-hand icon column).
